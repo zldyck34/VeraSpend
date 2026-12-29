@@ -4,4 +4,4 @@ const P = {
   Home: 'M4 11l8-7 8 7v9H4zM10 20v-6h4v6', Food: 'M7 3v7a2 2 0 0 0 4 0V3M9 12v9M16 3c-2 2-2 7 0 9v9', Travel: 'M5 16V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8zM5 11h14M8 16v3M16 16v3', Shopping: 'M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0', Bills: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6', Fun: 'M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 8v10', Health: 'M12 20s-8-5-8-10.500A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.500C20 15 12 20 12 20z',
   Income: 'M12 4v13M6 11l6 6 6-6M5 20h14', Savings: 'M7 6h10M8 6v3c-2 1-3 3-3 5v6h14v-6c0-2-1-4-3-5V6',
 };
-export const icon = n => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+export const icon = n => `<svg class="icon i-${n}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;

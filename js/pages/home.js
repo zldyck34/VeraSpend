@@ -44,6 +44,6 @@ export default function home(el, query) {
 // Real parts of the app, filled with sample numbers.
 function previews(el) {
   const r = simulate(mixStats({ cash: 20, debt: 25, gold: 15, large: 35, small: 5, crypto: 0 }), 0, 2000, 10);
-  lineChart($('#fan', el), { x: r.mid.map((_, i) => i ? 'Yr ' + i : 'Now'), band: { name: '8 in 10 results', low: r.low, high: r.high }, series: [{ name: 'Middle result', color: '#1f5fa8', values: r.mid }, { name: 'You put in', color: '#a86a00', dash: 1, values: r.paid }], format: (v, a) => a ? short(v) : rupee(v), label: 'Example range of results over ten years' });
+  lineChart($('#fan', el), { x: r.mid.map((_, i) => i ? 'Yr ' + i : 'Now'), band: { name: '8 in 10 results', low: r.low, high: r.high }, series: [{ name: 'Middle result', color: '#14734f', values: r.mid }, { name: 'You put in', color: '#7a4fc4', dash: 1, values: r.paid }], format: (v, a) => a ? short(v) : rupee(v), label: 'Example range of results over ten years' });
   const fill = jar($('#jar2', el), 'Emergency fund jar, 40% full'), eye = new IntersectionObserver(([e]) => { if (e.isIntersecting) { fill(18); eye.disconnect(); } }); eye.observe($('#jar2', el)); onLeave(() => eye.disconnect());
 }
