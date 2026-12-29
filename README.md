@@ -2,7 +2,7 @@
 
 A personal money app for young earners in India.
 
-In 2025 my team and I pitched the idea with an early website prototype at Techstars Startup Weekend Varanasi. I designed and built this full version later, on my own.
+In 2025 my team and I pitched the idea at Techstars Startup Weekend Varanasi. I designed and built this working version later, on my own.
 
 **Live demo:** https://veraspend.vercel.app
 
