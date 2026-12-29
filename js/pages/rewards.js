@@ -1,0 +1,17 @@
+import { store } from '../store.js';
+import { $, toast, fail, clearErrors } from '../ui.js';
+import { myCode, validCode } from '../refer.js';
+import { LESSONS } from '../data.js';
+const LEVELS = [[0, 'Starter'], [50, 'Tracker'], [120, 'Planner'], [200, 'Money pro']];
+export default function rewards(el) {
+  const p = store.get('points'), at = LEVELS.findLastIndex(l => p >= l[0]), next = LEVELS[at + 1], earned = store.get('earned'), code = myCode(), link = `${location.origin}${location.pathname}#/?ref=${code}&to=wait`;
+  const n = Object.keys(earned).filter(k => k.startsWith('lesson-')).length, list = [['Track an expense today', 5, Object.keys(earned).some(k => k.startsWith('log-')), 'money'], [`Finish lessons (${n} of ${LESSONS.length})`, 20, n === LESSONS.length, 'learn'], ['Write your first post', 10, earned.post, 'community'], ['Save into your emergency fund', 15, earned.fund, 'fund'], ['Join the waitlist', 25, earned.waitlist, '?to=wait']];
+  el.innerHTML = `<h1>${p} points</h1><p class="lead">Your level is <b>${LEVELS[at][1]}</b>. ${next ? `${next[0] - p} more points to reach ${next[1]}.` : 'This is the top level.'}</p><span class="track wide"><i style="width:${next ? (p - LEVELS[at][0]) / (next[0] - LEVELS[at][0]) * 100 : 100}%"></i></span>
+    <div class="two"><section><h2>Earn points</h2><ul class="earn">${list.map(([t, v, ok, to]) => `<li class="${ok ? 'done' : ''}"><a href="#/${to}">${t}</a><b>${ok ? 'Done' : '+' + v}</b></li>`).join('')}</ul></section>
+    <section><h2>Invite a friend</h2><p>Share your code. When a friend joins with it, they get 50 points.</p><p class="code">${code}</p><button class="btn navy" id="copy">Copy invite link</button>${store.get('friend') ? `<p class="good">You joined with ${store.get('friend')}.</p>` : `<form id="friend" class="mini" novalidate><label>Have a friend’s code?<input name="code" maxlength="12" placeholder="VERA-XXXXX" autocapitalize="characters"><em data-err="code"></em></label><button class="btn ghost">Use code</button></form>`}<p class="note">Points for the person who invites need a server, so they are not counted in this demo.</p></section></div>
+    <section><h2>Settings</h2><div class="row"><button class="btn ghost" id="prem">${store.get('premium') ? 'Switch Premium off' : 'Try Premium free'}</button><button class="btn ghost" id="reset">Delete everything and load Dev’s sample</button></div></section>`;
+  $('#copy', el).onclick = async () => { try { await navigator.clipboard.writeText(link); toast('Invite link copied'); } catch { prompt('Copy your invite link', link); } };
+  const f = $('#friend', el); if (f) f.onsubmit = e => { e.preventDefault(); clearErrors(f); const c = f.elements.code.value.trim().toUpperCase(); if (!validCode(c)) return fail(f, 'code', 'This code is not right. It looks like VERA-7KQ4X.'); if (c === code) return fail(f, 'code', 'This is your own code. Use a friend’s code.'); store.set('friend', c); store.earn('friend', 50); toast('Code accepted. You earned 50 points.'); rewards(el); };
+  $('#prem', el).onclick = () => { store.set('premium', !store.get('premium')); toast(store.get('premium') ? 'Premium is on' : 'Premium is off'); dispatchEvent(new Event('hashchange')); };
+  $('#reset', el).onclick = () => { if (confirm('Delete your entries, posts and points in this browser?')) { store.reset(); dispatchEvent(new Event('hashchange')); toast('Everything was reset'); } };
+}
