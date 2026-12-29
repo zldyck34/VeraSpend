@@ -1,6 +1,8 @@
 # VeraSpend
 
-A personal money app for young earners in India, built from our fintech pitch deck.
+A personal money app for young earners in India.
+
+I led this idea with a team, pitched at Techstars Startup Weekend Varanasi in 2025, then continued it on my own into this version.
 
 **Live demo:** https://veraspend.vercel.app
 
